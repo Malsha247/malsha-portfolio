@@ -85,7 +85,7 @@ const projects = [
     ],
 
     github: "https://github.com/Malsha247/Final_Project-",
-    demo: "https://final-project-8c7g.vercel.app/",
+    demo: "https://wasantha-eco-husk-solutions.vercel.app/",
   },
 
   // PROJECT 03 - STUDENT MANAGEMENT SYSTEM
