@@ -41,6 +41,33 @@ export default function Experience() {
             <p>Completed a one-year internship as a Draughtsman.</p>
           </div>
         </article>
+
+        <article className="education-card experience-card">
+          <div className="education-icon" aria-hidden="true">
+            <FaBriefcase />
+          </div>
+
+          <div className="education-content">
+            <h3>Full Stack Developer Intern</h3>
+
+            <div className="education-meta">
+              <span>
+                <FaUniversity />
+                Ministry of Transport, Highwayd and Ubern Development
+              </span>
+              <span>
+                <FaMapMarkerAlt />
+                Pelawatta
+              </span>
+              <span>
+                <FaCalendarAlt />
+                2026
+              </span>
+            </div>
+
+            <p>On Going</p>
+          </div>
+        </article>
       </div>
     </section>
   );
