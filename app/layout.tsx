@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-
 import { Geist, Geist_Mono } from "next/font/google";
-
-import "./globals.css";
-
-import IntroLoader from "@/components/IntroLoader";
+import "./portfolio.css";
 import { siteUrl } from "./siteConfig";
 
 const themeInitScript = `
   try {
-    const theme = window.localStorage.getItem("malsha-portfolio-theme");
-    if (theme === "light" || theme === "dark") {
-      document.documentElement.dataset.theme = theme;
+    var t = window.localStorage.getItem("malsha-portfolio-theme");
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     }
-  } catch (error) {
-    console.error("Could not read the saved color theme.", error);
-  }
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
 `;
 
 const geistSans = Geist({
@@ -36,9 +31,8 @@ export const metadata: Metadata = {
     default: "Malsha Prabhasara | Software Developer & QA Engineer",
     template: "%s | Malsha Prabhasara",
   },
-
   description:
-    "Explore the portfolio of Malsha Prabhasara, a software developer and QA engineer building modern web applications and testing reliable digital experiences.",
+    "Portfolio of Malsha Prabhasara, a software developer and QA engineer building reliable web applications and testing digital experiences.",
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
@@ -46,9 +40,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Malsha Prabhasara | Software Developer & QA Engineer",
     description:
-      "Explore the portfolio of Malsha Prabhasara, a software developer and QA engineer building modern web applications and testing reliable digital experiences.",
+      "Portfolio of Malsha Prabhasara, a software developer and QA engineer building reliable web applications and testing digital experiences.",
     url: "/",
-    siteName: "Malsha Prabhasara | Portfolio",
+    siteName: "Malsha Prabhasara",
     locale: "en",
     type: "website",
     images: [
@@ -64,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Malsha Prabhasara | Software Developer & QA Engineer",
     description:
-      "Explore the portfolio of Malsha Prabhasara, a software developer and QA engineer building modern web applications and testing reliable digital experiences.",
+      "Portfolio of Malsha Prabhasara, a software developer and QA engineer building reliable web applications and testing digital experiences.",
     images: ["/profile (2).png"],
   },
   robots: {
@@ -73,13 +67,11 @@ export const metadata: Metadata = {
   },
 };
 
-type RootLayoutProps = Readonly<{
-  children: ReactNode;
-}>;
-
 export default function RootLayout({
   children,
-}: RootLayoutProps) {
+}: Readonly<{
+  children: ReactNode;
+}>) {
   return (
     <html
       lang="en"
@@ -89,9 +81,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className={`${geistSans.className} min-h-screen`}>
-        <IntroLoader />
-
+      <body className="min-h-screen antialiased">
         {children}
       </body>
     </html>

@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg: #090e14;
+  --bg-elevated: #101720;
+  --bg-subtle: #16202c;
+  --fg: #e6edf5;
+  --fg-muted: #8b9bb0;
+  --line: rgba(139, 155, 176, 0.14);
+  --line-strong: rgba(139, 155, 176, 0.28);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-warm: #f59e0b;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f3f6f8;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #e7edf2;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.22);
+  --accent: #0d9488;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --accent-warm: #d97706;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: radial-gradient(
+      ellipse 80% 35% at 50% 0%,
+      var(--accent-soft),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+    color: var(--fg);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #06211e;
+  }
+
+  section[id] {
+    scroll-margin-top: 2.5rem;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-enter {
+    animation: none;
+  }
+}

@@ -1,16 +1,9 @@
 export default function Loading() {
   return (
-    <div className="page-loader">
-      <div className="loader-content">
-        <div className="loader-logo">
-          &lt;M /&gt;
-        </div>
-
-        <div className="loader-bar">
-          <div className="loader-progress"></div>
-        </div>
-
-        <p>Loading portfolio...</p>
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--fg-muted)]">
+      <div className="flex items-center gap-2.5 font-mono text-xs">
+        <span className="inline-block size-2 animate-pulse rounded-full bg-[var(--accent)]" />
+        <span>Loading portfolio...</span>
       </div>
     </div>
   );
